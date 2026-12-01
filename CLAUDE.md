@@ -43,7 +43,7 @@ Ce fichier est destiné à Claude. Il résume tout ce qu'il faut savoir pour fai
 - **Sauvegardes** : quand Quentin demande d'« enregistrer le site », crée une branche `sauvegarde-AAAA-MM-JJ` à partir de `main` (l'envoi d'étiquettes Git est bloqué depuis les sessions). Pour revenir à une sauvegarde, remets son contenu sur `main` après accord de Quentin. Sauvegardes existantes :
   - `sauvegarde-2026-11-24` : site d'origine (couleurs vives, carte de zone) ;
   - `sauvegarde-2026-11-26` : couleurs « bleu nuit / jaune mat », section « Chez vous ou à l'atelier », choix du lieu au début de la réservation.
-- **Cache des téléphones** : les fichiers CSS et JS sont appelés avec un numéro de version (`style.css?v=20261201-1`, dans `index.html`, `mentions-legales.html`, `decision.html`). **À chaque modification d'un fichier CSS ou JS, augmente ce numéro dans les trois pages**, sinon les téléphones (surtout le navigateur d'Instagram) gardent l'ancienne version. Pour une image remplacée sous le même nom, ajoute aussi `?v=N` à son chemin dans `config.js`.
+- **Cache des téléphones** : les fichiers CSS et JS sont appelés avec un numéro de version (`style.css?v=20261201-2`, dans `index.html`, `mentions-legales.html`, `decision.html`). **À chaque modification d'un fichier CSS ou JS, augmente ce numéro dans les trois pages**, sinon les téléphones (surtout le navigateur d'Instagram) gardent l'ancienne version. Pour une image remplacée sous le même nom, ajoute aussi `?v=N` à son chemin dans `config.js`.
 - Après publication, invite Quentin à recharger la page sur son téléphone. Si l'ancienne version reste affichée, c'est le cache : tirer vers le bas pour recharger, ou attendre une minute.
 
 ## 4. Organisation des fichiers
@@ -110,6 +110,7 @@ sitemap.xml, robots.txt, CNAME
   - Les deux photos d'une paire doivent avoir **le même cadrage et les mêmes dimensions**, sinon le curseur décale l'image.
   - Format JPG, 1200–1600 px de large, moins de 500 Ko environ.
   - Si Quentin envoie des photos de téléphone (HEIC, très lourdes, pas alignées), convertis-les en JPG, redimensionne et recadre-les à l'identique avant de les ajouter dans `assets/photos/`.
+- `reservation.offreFidelite` (01/12/2026) : message « Après cette réservation : −10 % sur votre prochain nettoyage, pour vous ou pour un proche. », affiché dans la réservation dès qu'une formule est choisie (vide = masqué). Conditions de l'offre (durée, comment en profiter) pas encore précisées par Quentin.
 - `reservation` : `lieux` (Domicile / Atelier : textes, villes, adresse de l'atelier, utilisés par la section Lieux et par la 1re question de la réservation), `apiUrl` (adresse du serveur Google, **ne pas modifier**), `mentionEstimation` (texte sous le prix estimé) et `durees` (durées de secours ; voir §5).
 
 ## 5. Réservation en ligne (Google)

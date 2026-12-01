@@ -220,6 +220,9 @@ window.SITE_CONFIG = {
     maxVehicules: 10,
 
     // Texte affiché sous l'estimation de prix.
+    // Message affiché dans la réservation dès que le client choisit une formule.
+    offreFidelite: "Après cette réservation : −10\u00a0% sur votre prochain nettoyage, pour vous ou pour un proche.",
+
     mentionEstimation: "Prix estimé, net de TVA (TVA non applicable, art. 293 B du CGI). Quentin se réserve le droit de vérifier sur place l'état du véhicule afin d'adapter la prestation.",
 
     // Aperçu : si apiUrl est vide et demo: true, des créneaux d'EXEMPLE

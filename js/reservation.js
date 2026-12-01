@@ -209,6 +209,14 @@
       })));
     }
 
+    // Offre fidélité, affichée dès qu'une formule est choisie (texte dans config.js)
+    if (v.formule && filled(R.offreFidelite)) {
+      panelBox.appendChild(el("div", { class: "offre", role: "status" }, [
+        el("span", { class: "offre__badge", text: "−10\u00a0%" }),
+        el("span", { class: "offre__texte", text: R.offreFidelite }),
+      ]));
+    }
+
     // 2) Type de véhicule (prix de la formule choisie, sinon fourchette)
     var fChoisie = byId(C.formules, v.formule);
     panelBox.appendChild(el("span", { class: "group-label", text: "Type de véhicule" }));

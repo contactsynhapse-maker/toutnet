@@ -693,3 +693,9 @@ button, input, textarea { font: inherit; }
 .formula--featured .formula__apartir { border-top-color: rgba(255,255,255,.25); }
 .formula--featured .formula__apartir span { color: rgba(255,255,255,.85); }
 .formula--featured .formula__apartir strong { color: var(--c-yellow); }
+
+/* Offre fidélité dans la réservation */
+.offre { margin-top: 12px; display: flex; align-items: center; gap: 12px; background: var(--c-navy); color: var(--c-white); border-radius: var(--radius-sm); padding: 12px 14px; animation: offre-in .35s ease-out both; }
+.offre__badge { flex: none; background: var(--c-yellow); color: var(--c-navy); font-weight: 800; font-size: .95rem; padding: 6px 10px; border-radius: 10px; }
+.offre__texte { font-size: .9rem; line-height: 1.45; font-weight: 600; }
+@keyframes offre-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
