@@ -685,3 +685,11 @@ button, input, textarea { font: inherit; }
 .avis__titre { margin: 6px 0 4px; font-weight: 800; font-size: 1.15rem; }
 .avis__texte { margin: 0 0 18px; opacity: .85; font-size: .95rem; }
 .footer__avis { color: var(--c-yellow); font-weight: 700; text-decoration: none; }
+
+/* Prix « À partir de » sur les cartes formules */
+.formula__apartir { margin: auto 0 22px; padding-top: 16px; border-top: 1px solid var(--c-line); display: flex; align-items: baseline; gap: 10px; }
+.formula__apartir span { color: var(--c-muted); font-size: .95rem; }
+.formula__apartir strong { color: var(--c-blue); font-size: 2rem; font-weight: 800; line-height: 1; }
+.formula--featured .formula__apartir { border-top-color: rgba(255,255,255,.25); }
+.formula--featured .formula__apartir span { color: rgba(255,255,255,.85); }
+.formula--featured .formula__apartir strong { color: var(--c-yellow); }

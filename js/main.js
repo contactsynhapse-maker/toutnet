@@ -157,13 +157,8 @@
     if (filled(id.logoComplet)) {
       logoBox.appendChild(el("div", { class: "hero__logo-badge" }, [el("img", { src: id.logoComplet, alt: "Logo " + (id.nom || "") })]));
     }
-    var prixMin = Math.min.apply(null, (C.vehicules || []).filter(function (v) { return typeof v.prixMin === "number"; }).map(function (v) { return v.prixMin; }));
     var from = $("[data-hero-prix]");
-    if (isFinite(prixMin)) {
-      from.appendChild(document.createTextNode("À partir de "));
-      from.appendChild(el("strong", { text: euros(prixMin) }));
-      from.appendChild(document.createTextNode(" · " + ((C.contact || {}).zone || "")));
-    }
+    if (filled((C.contact || {}).zone)) from.textContent = C.contact.zone;
 
     var slogan = $("[data-slogan]");
     if (filled(id.slogan)) {
@@ -199,11 +194,10 @@
     else media.hidden = true;
   }
 
+  // Prix affiché sur chaque formule : uniquement « À partir de » (le moins cher des véhicules)
   function prixParVehicule(f) {
-    return el("ul", { class: "formula__prices", "aria-label": "Prix par véhicule" }, (C.vehicules || []).map(function (v) {
-      var p = prixFormule(v, f.id);
-      return typeof p === "number" || v.devis ? el("li", null, [el("span", { text: v.nom }), el("strong", { text: euros(p) })]) : null;
-    }));
+    var min = Math.min.apply(null, (C.vehicules || []).map(function (v) { return prixFormule(v, f.id); }).filter(function (n) { return typeof n === "number"; }));
+    return isFinite(min) ? el("p", { class: "formula__apartir" }, [el("span", { text: "À partir de" }), el("strong", { text: euros(min) })]) : null;
   }
   function renderFormules() {
     var box = $("[data-formules]");

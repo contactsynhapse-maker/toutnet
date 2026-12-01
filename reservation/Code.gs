@@ -55,6 +55,7 @@ var REGLAGES_DEFAUT = [
   ["horizon_jours", 45, "Nombre de jours à l'avance où l'on peut réserver."],
   ["free_sms_user", "", "Optionnel — SMS de notification (abonnés Free Mobile) : identifiant."],
   ["free_sms_pass", "", "Optionnel — SMS Free Mobile : clé d'identification."],
+  ["consignes_atelier", "Veuillez sonner, puis déposer les clés dans la boîte aux lettres.", "Consignes ajoutées à l'e-mail de confirmation d'un rendez-vous à l'atelier."],
   ["adresse_atelier", "", "Adresse complète de l'atelier (ex. « 12 rue …, 81500 Lavaur »). Jamais affichée sur le site : envoyée au client seulement dans l'e-mail de confirmation."],
 ];
 
@@ -476,7 +477,18 @@ function emailClient(R, resa, type, message) {
     '<div style="font-size:13px;font-weight:bold;color:#1e6be6;margin-bottom:6px">Message de Quentin</div>' +
     '<div style="white-space:pre-line">' + esc(message) + "</div></div>" : "";
   if (type === "refusee" && message) mot += '<p>Vous pouvez aussi choisir un autre créneau sur <a href="' + esc(site) + '#reserver">notre site</a>.</p>';
-  var html = gabarit(t[0], "<p>" + t[1] + "</p>" + mot + (type === "refusee" ? "" : blocResa(resa, false, type === "confirmee" ? R : null)) +
+  // Rendez-vous à l'atelier confirmé : adresse exacte + consignes (jamais affichées sur le site)
+  var atelier = "";
+  if (type === "confirmee" && estAtelier(resa.rue)) {
+    var consignes = R.consignes_atelier || "Veuillez sonner, puis déposer les clés dans la boîte aux lettres.";
+    atelier = '<div style="margin:18px 0;padding:14px 16px;background:#fff6d1;border-left:4px solid #e3b229;border-radius:0 10px 10px 0">' +
+      '<div style="font-size:13px;font-weight:bold;color:#0b1d40;margin-bottom:6px">Votre rendez-vous à l\'atelier</div>' +
+      (R.adresse_atelier
+        ? "Vous aurez rendez-vous à " + esc(resa.ville) + ", à l'atelier : <strong>" + esc(R.adresse_atelier) + "</strong>."
+        : "Vous aurez rendez-vous à l'atelier de " + esc(resa.ville) + " : Quentin vous communique l'adresse exacte.") +
+      "<br>" + esc(consignes) + "</div>";
+  }
+  var html = gabarit(t[0], "<p>" + t[1] + "</p>" + mot + atelier + (type === "refusee" ? "" : blocResa(resa, false, type === "confirmee" ? R : null)) +
     "<p>Une question ? Répondez simplement à cet e-mail" + (contact ? " ou appelez-nous " + contact : "") + ".</p><p>L'équipe " + esc(nom) + "</p>");
   MailApp.sendEmail({ to: resa.email, subject: nom + " — " + t[0], htmlBody: html, name: nom,
     replyTo: R.email_notification || Session.getEffectiveUser().getEmail() });
