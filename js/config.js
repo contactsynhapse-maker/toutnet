@@ -91,7 +91,7 @@ window.SITE_CONFIG = {
 
   /* ------------------------------------------------------------------
      FORMULES (deux, dans l'ordre d'affichage)
-     formule-2 = « Nettoyage intérieur complet » (premium, 2 h 30)
+     formule-2 = « Nettoyage intérieur complet » (premium, 3 h)
      formule-1 = « Le compromis » (prix d'appel, 1 h 30)
      nomCourt : nom affiché dans les colonnes de choix de la réservation.
      ------------------------------------------------------------------ */
@@ -116,7 +116,7 @@ window.SITE_CONFIG = {
       nom: "Nettoyage intérieur complet",
       nomCourt: "Nettoyage intérieur",
       sousTitre: "La formule la plus complète, celle que nous recommandons",
-      duree: "Environ 2 h 30",
+      duree: "Environ 3 h",
       accroche: "La shampouineuse injecte puis aspire l'eau dans les tissus et extrait la saleté incrustée, là où un simple aspirateur ne va pas.",
       inclus: [
         "Aspiration complète de l'habitacle : sièges, tapis et moquettes",
@@ -234,11 +234,11 @@ window.SITE_CONFIG = {
     // estimée tant que le service Google n'est pas installé. Une fois
     // installé, ce sont les durées de l'onglet « Durées » qui comptent.
     durees: {
-      "citadine|formule-1": 90,    "citadine|formule-2": 150,
-      "break-suv|formule-1": 90,   "break-suv|formule-2": 150,
-      "berline|formule-1": 90,     "berline|formule-2": 150,
-      "7-places|formule-1": 90,    "7-places|formule-2": 150,
-      "commercial|formule-1": 90,  "commercial|formule-2": 150,
+      "citadine|formule-1": 90,    "citadine|formule-2": 180,
+      "break-suv|formule-1": 90,   "break-suv|formule-2": 180,
+      "berline|formule-1": 90,     "berline|formule-2": 180,
+      "7-places|formule-1": 90,    "7-places|formule-2": 180,
+      "commercial|formule-1": 90,  "commercial|formule-2": 180,
       "option|vehicule-tres-sale": 30,   // +30 min (Quentin, 27/11/2026)
       "option|poils-animaux": 30,        // +30 min (Quentin, 27/11/2026)
     },

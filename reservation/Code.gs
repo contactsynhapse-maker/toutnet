@@ -73,14 +73,14 @@ var VEHICULES = [["citadine", "Citadine"], ["break-suv", "SUV"], ["berline", "Be
 var FORMULES = [["formule-1", "Le compromis"], ["formule-2", "Nettoyage intérieur complet"]];
 var OPTIONS = [["vehicule-tres-sale", "Véhicule très sale"], ["poils-animaux", "Beaucoup de poils d'animaux"]];
 // Durées de départ (minutes), d'après Quentin (26/11/2026) : « Le compromis »
-// environ 1 h 30, « Nettoyage intérieur complet » environ 2 h 30.
+// environ 1 h 30, « Nettoyage intérieur complet » environ 3 h (depuis le 02/12/2026).
 // Ajustables ensuite dans l'onglet « Durées », sans toucher au code.
 var DUREES_DEFAUT = {
-  "citadine|formule-1": 90, "citadine|formule-2": 150,
-  "break-suv|formule-1": 90, "break-suv|formule-2": 150,
-  "berline|formule-1": 90, "berline|formule-2": 150,
-  "7-places|formule-1": 90, "7-places|formule-2": 150,
-  "commercial|formule-1": 90, "commercial|formule-2": 150,
+  "citadine|formule-1": 90, "citadine|formule-2": 180,
+  "break-suv|formule-1": 90, "break-suv|formule-2": 180,
+  "berline|formule-1": 90, "berline|formule-2": 180,
+  "7-places|formule-1": 90, "7-places|formule-2": 180,
+  "commercial|formule-1": 90, "commercial|formule-2": 180,
   "option|vehicule-tres-sale": 30,
   "option|poils-animaux": 30,
 };
