@@ -41,8 +41,8 @@
 
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/fonts.css?v=20261203-1">
-  <link rel="stylesheet" href="css/style.css?v=20261203-1">
+  <link rel="stylesheet" href="css/fonts.css?v=20261203-2">
+  <link rel="stylesheet" href="css/style.css?v=20261203-2">
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -116,6 +116,19 @@
           <div class="gallery-nav__points" data-galerie-points></div>
           <button type="button" class="gallery-nav__btn" data-galerie-suiv aria-label="Véhicule suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ AVIS GOOGLE (remplie par js/avis.js, masquée sans avis) ============ -->
+    <section class="section section--tint" id="avis" data-avis-google hidden>
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Avis clients</p>
+          <h2>Ce que disent nos clients</h2>
+          <div class="avis-note" data-avis-note></div>
+        </div>
+        <div class="avis-liste" data-avis-liste></div>
+        <div class="avis-actions" data-avis-actions></div>
       </div>
     </section>
 
@@ -301,10 +314,11 @@
   <!-- Bouton d'action fixe (mobile) -->
   <a href="#choix-lieu" class="sticky-cta btn btn--accent" data-sticky-cta>Réserver un créneau</a>
 
-  <script src="js/config.js?v=20261203-1"></script>
-  <script src="js/main.js?v=20261203-1"></script>
-  <script src="js/devis.js?v=20261203-1"></script>
-  <script src="js/reservation.js?v=20261203-1"></script>
-  <script src="js/lieux.js?v=20261203-1"></script>
+  <script src="js/config.js?v=20261203-2"></script>
+  <script src="js/main.js?v=20261203-2"></script>
+  <script src="js/devis.js?v=20261203-2"></script>
+  <script src="js/reservation.js?v=20261203-2"></script>
+  <script src="js/avis.js?v=20261203-2"></script>
+  <script src="js/lieux.js?v=20261203-2"></script>
 </body>
 </html>

@@ -56,6 +56,7 @@ var REGLAGES_DEFAUT = [
   ["free_sms_user", "", "Optionnel — SMS de notification (abonnés Free Mobile) : identifiant."],
   ["free_sms_pass", "", "Optionnel — SMS Free Mobile : clé d'identification."],
   ["consignes_atelier", "Veuillez sonner, puis déposer les clés dans la boîte aux lettres.", "Consignes ajoutées à l'e-mail de confirmation d'un rendez-vous à l'atelier."],
+  ["google_place_id", "", "Identifiant Google de la fiche Tout'Net (Place ID, commence souvent par « ChIJ »), pour afficher les avis Google sur le site."],
   ["adresse_atelier", "", "Adresse complète de l'atelier (ex. « 12 rue …, 81500 Lavaur »). Jamais affichée sur le site : envoyée au client seulement dans l'e-mail de confirmation."],
 ];
 
@@ -93,6 +94,7 @@ function doGet(e) {
   var p = (e && e.parameter) || {};
   try {
     if (p.action === "durees") return json({ ok: true, durees: lireDurees() });
+    if (p.action === "avis") return json(avisGoogle());
     if (p.action === "disponibilites") return json(disponibilites(JSON.parse(p.vehicules || "[]"), p.adresse || ""));
     if (p.action === "demande") return json(infoDemande(p));
     if (p.action === "decider") return json(decider(p));
@@ -417,6 +419,63 @@ function demanderDevis(d) {
   } catch (err) { console.error("E-mail client (devis) : " + err); }
   try { envoyerSms(R, "Tout'Net : demande de devis de " + prenom + " (" + (d.vehicule || "") + "). Voir vos e-mails."); } catch (e) {}
   return { ok: true };
+}
+
+/* =====================================================================
+   AVIS GOOGLE (affichés sur le site)
+   Note, nombre d'avis et jusqu'à 5 avis, lus via l'API Google Places
+   (New). La clé d'API est rangée dans les propriétés du script
+   (Paramètres du projet → Propriétés du script → GOOGLE_PLACES_KEY),
+   jamais dans ce fichier. Résultat gardé 6 h en cache : au plus
+   4 appels à Google par jour, quel que soit le nombre de visiteurs.
+   ===================================================================== */
+function avisGoogle() {
+  var cache = CacheService.getScriptCache();
+  var enCache = cache.get("avis_google");
+  if (enCache) return JSON.parse(enCache);
+  var cle = PropertiesService.getScriptProperties().getProperty("GOOGLE_PLACES_KEY");
+  var place = String(lireReglages().google_place_id || "").trim();
+  if (!cle || !place) return { ok: false, erreur: "non_configure" };
+  var rep = UrlFetchApp.fetch("https://places.googleapis.com/v1/places/" + encodeURIComponent(place) + "?languageCode=fr", {
+    headers: { "X-Goog-Api-Key": cle, "X-Goog-FieldMask": "rating,userRatingCount,reviews,googleMapsUri" },
+    muteHttpExceptions: true,
+  });
+  if (rep.getResponseCode() !== 200) {
+    console.error("Avis Google : " + rep.getResponseCode() + " " + rep.getContentText());
+    return { ok: false, erreur: "google" };
+  }
+  var d = JSON.parse(rep.getContentText());
+  var out = {
+    ok: true, note: d.rating || null, nombre: d.userRatingCount || 0, lien: d.googleMapsUri || "",
+    avis: (d.reviews || []).map(function (a) {
+      return {
+        auteur: (a.authorAttribution && a.authorAttribution.displayName) || "Client Google",
+        note: a.rating || 0,
+        texte: (a.text && a.text.text) || (a.originalText && a.originalText.text) || "",
+        quand: a.relativePublishTimeDescription || "",
+        lien: a.googleMapsUri || "",
+      };
+    }),
+  };
+  cache.put("avis_google", JSON.stringify(out), 6 * 3600);
+  return out;
+}
+/* À lancer une fois depuis l'éditeur : cherche la fiche « Tout'Net » et affiche
+   son identifiant (Place ID) dans le journal d'exécution. */
+function trouverPlaceId() {
+  var cle = PropertiesService.getScriptProperties().getProperty("GOOGLE_PLACES_KEY");
+  if (!cle) throw new Error("Ajoutez d'abord la propriété GOOGLE_PLACES_KEY (Paramètres du projet).");
+  var rep = UrlFetchApp.fetch("https://places.googleapis.com/v1/places:searchText", {
+    method: "post", contentType: "application/json", muteHttpExceptions: true,
+    headers: { "X-Goog-Api-Key": cle, "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress" },
+    payload: JSON.stringify({ textQuery: "Tout'Net nettoyage Lavaur", languageCode: "fr" }),
+  });
+  console.log(rep.getContentText());
+}
+/* À lancer depuis l'éditeur pour vider le cache et voir le résultat tout de suite. */
+function testerAvisGoogle() {
+  CacheService.getScriptCache().remove("avis_google");
+  console.log(JSON.stringify(avisGoogle(), null, 2));
 }
 
 /* Menu dans la feuille : accepter / refuser la ligne sélectionnée */
