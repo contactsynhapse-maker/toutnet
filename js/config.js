@@ -57,11 +57,15 @@ window.SITE_CONFIG = {
      Tant que `avis` est vide, la section « Avis clients » est masquée.
      ------------------------------------------------------------------ */
   avisClients: {
-    note: null,      // ex. 5
-    nombre: null,    // ex. 2
+    note: 5,         // note moyenne affichée sur Google
+    nombre: 2,       // nombre d'avis sur Google
     lienGoogle: "",  // lien « Voir tous les avis » (facultatif)
+    // Avis recopiés tels quels depuis Google (captures de Quentin, 03/12/2026)
     avis: [
-      // { auteur: "Prénom N.", note: 5, texte: "…", quand: "novembre 2026" },
+      { auteur: "Valentin R.", note: 5, quand: "décembre 2026",
+        texte: "Un travail irréprochable, je recommande à 100 % !\n\nJ’ai fait appel à Quentin en novembre 2025 pour le nettoyage de ma Citroën C4 Cactus, et franchement, le résultat était bluffant !\n\nQuentin est quelqu’un de passionné, minutieux et surtout très professionnel. Il ne fait pas les choses à moitié et ça se voit dans le résultat ! Chaque détail est soigné, le travail est réalisé avec sérieux et le rendu est vraiment impeccable.\n\nC’est un vrai plaisir de voir quelqu’un d’aussi investi dans son travail, avec une réelle volonté de satisfaire ses clients.\n\nSi vous cherchez quelqu’un de confiance pour redonner un coup de neuf à votre véhicule, foncez les yeux fermés !\n\nEncore merci Quentin pour ton excellent travail, je te souhaite beaucoup de réussite dans cette belle aventure entrepreneuriale ! 💪" },
+      { auteur: "Maya Stole 540", note: 5, quand: "décembre 2026",
+        texte: "Excellente prestation assurée par Quentin\nNettoyage parfait ....rien à redire Recommande sans hésitation" },
     ],
   },
 
