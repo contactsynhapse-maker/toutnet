@@ -54,6 +54,9 @@
     if (LIEN_AVIS) actions.appendChild(el("a", { class: "btn btn--accent", href: LIEN_AVIS, target: "_blank", rel: "noopener", text: "Laisser un avis" }));
     section.appendChild(el("p", { class: "avis-source container", text: (C.avisClients || {}).avis && C.avisClients.avis.length ? "Avis publiés par nos clients sur Google." : "Avis publiés sur Google, mis à jour automatiquement." }));
     section.hidden = false;
+    // L'encadré « Laisser un avis » de la partie Contact ferait doublon : on le masque
+    var doublon = document.querySelector("[data-avis]");
+    if (doublon) doublon.hidden = true;
   }
 
   // Avis saisis à la main dans config.js (prioritaires) ; sinon, avis Google via le serveur
