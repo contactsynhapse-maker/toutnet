@@ -52,10 +52,18 @@
     var actions = section.querySelector("[data-avis-actions]");
     if (d.lien) actions.appendChild(el("a", { class: "btn btn--outline", href: d.lien, target: "_blank", rel: "noopener", text: "Voir tous les avis sur Google" }));
     if (LIEN_AVIS) actions.appendChild(el("a", { class: "btn btn--accent", href: LIEN_AVIS, target: "_blank", rel: "noopener", text: "Laisser un avis" }));
-    section.appendChild(el("p", { class: "avis-source container", text: "Avis publiés sur Google, mis à jour automatiquement." }));
+    section.appendChild(el("p", { class: "avis-source container", text: (C.avisClients || {}).avis && C.avisClients.avis.length ? "Avis publiés par nos clients sur Google." : "Avis publiés sur Google, mis à jour automatiquement." }));
     section.hidden = false;
   }
 
+  // Avis saisis à la main dans config.js (prioritaires) ; sinon, avis Google via le serveur
+  var M = C.avisClients || {};
+  if ((M.avis || []).length) {
+    var n = M.nombre || M.avis.length;
+    var moy = M.note || M.avis.reduce(function (s, a) { return s + (a.note || 0); }, 0) / M.avis.length;
+    afficher({ ok: true, note: moy, nombre: n, lien: M.lienGoogle || "", avis: M.avis });
+    return;
+  }
   fetch(API + (API.indexOf("?") > -1 ? "&" : "?") + "action=avis", { method: "GET", redirect: "follow" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(afficher)

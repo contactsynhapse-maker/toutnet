@@ -51,6 +51,21 @@ window.SITE_CONFIG = {
   },
 
   /* ------------------------------------------------------------------
+     AVIS CLIENTS AFFICHÉS SUR LE SITE (saisis à la main)
+     Recopier les avis publiés sur Google, sans les modifier.
+     note / nombre : note moyenne et nombre d'avis affichés sur Google.
+     Tant que `avis` est vide, la section « Avis clients » est masquée.
+     ------------------------------------------------------------------ */
+  avisClients: {
+    note: null,      // ex. 5
+    nombre: null,    // ex. 2
+    lienGoogle: "",  // lien « Voir tous les avis » (facultatif)
+    avis: [
+      // { auteur: "Prénom N.", note: 5, texte: "…", quand: "novembre 2026" },
+    ],
+  },
+
+  /* ------------------------------------------------------------------
      PRÉSENTATION DU PRESTATAIRE
      Section masquée tant que `texte` est vide.
      ------------------------------------------------------------------ */
