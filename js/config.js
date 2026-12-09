@@ -100,10 +100,10 @@ window.SITE_CONFIG = {
      devis: true : pas de prix affiché, « Prix sur devis ».
      ------------------------------------------------------------------ */
   vehicules: [
-    { id: "citadine",   nom: "Citadine",            image: "assets/vehicules/citadine.jpg",  prixMin: 70,  prixMax: 110, prix: { "formule-1": 70,  "formule-2": 110 } },
-    { id: "berline",    nom: "Berline",             image: "assets/vehicules/berline.jpg?v=3",                             prixMin: 80,  prixMax: 130, prix: { "formule-1": 80,  "formule-2": 130 }, note: "Ex. 308, Golf, 330d" },
-    { id: "break-suv",  nom: "SUV",                 image: "assets/vehicules/break-suv.jpg", prixMin: 90,  prixMax: 140, prix: { "formule-1": 90,  "formule-2": 140 }, note: "Ex. 3008, Tiguan, Sportage" },
-    { id: "7-places",   nom: "7 places (van)",      image: "assets/vehicules/7-places.jpg",  prixMin: 100, prixMax: 159, prix: { "formule-1": 100, "formule-2": 159 } },
+    { id: "citadine",   nom: "Citadine",            image: "assets/vehicules/citadine.jpg",  prixMin: 69,  prixMax: 109, prix: { "formule-1": 69,  "formule-2": 109 } },
+    { id: "berline",    nom: "Berline",             image: "assets/vehicules/berline.jpg?v=3",                             prixMin: 79,  prixMax: 129, prix: { "formule-1": 79,  "formule-2": 129 }, note: "Ex. 308, Golf, 330d" },
+    { id: "break-suv",  nom: "SUV",                 image: "assets/vehicules/break-suv.jpg", prixMin: 89,  prixMax: 139, prix: { "formule-1": 89,  "formule-2": 139 }, note: "Ex. 3008, Tiguan, Sportage" },
+    { id: "7-places",   nom: "7 places (van)",      image: "assets/vehicules/7-places.jpg",  prixMin: 99,  prixMax: 159, prix: { "formule-1": 99,  "formule-2": 159 } },
     { id: "commercial", nom: "Voiture commerciale", image: "assets/vehicules/commercial.jpg", devis: true, note: "Autour de 110 €, selon l'état du véhicule" },
   ],
 

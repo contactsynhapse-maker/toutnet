@@ -44,7 +44,7 @@ Ce fichier est destiné à Claude. Il résume tout ce qu'il faut savoir pour fai
   - `sauvegarde-2026-11-24` : site d'origine (couleurs vives, carte de zone) ;
   - `sauvegarde-2026-11-26` : couleurs « bleu nuit / jaune mat », section « Chez vous ou à l'atelier », choix du lieu au début de la réservation.
   - `sauvegarde-2026-12-08` : deux formules (compromis / complet 3 h), nouveaux prix, devis avec photos, carrousel avant/après, avis clients en bas de page, atelier à Lavaur.
-- **Cache des téléphones** : les fichiers CSS et JS sont appelés avec un numéro de version (`style.css?v=20261208-2`, dans `index.html`, `mentions-legales.html`, `decision.html`). **À chaque modification d'un fichier CSS ou JS, augmente ce numéro dans les trois pages**, sinon les téléphones (surtout le navigateur d'Instagram) gardent l'ancienne version. Pour une image remplacée sous le même nom, ajoute aussi `?v=N` à son chemin dans `config.js`.
+- **Cache des téléphones** : les fichiers CSS et JS sont appelés avec un numéro de version (`style.css?v=20261209-1`, dans `index.html`, `mentions-legales.html`, `decision.html`). **À chaque modification d'un fichier CSS ou JS, augmente ce numéro dans les trois pages**, sinon les téléphones (surtout le navigateur d'Instagram) gardent l'ancienne version. Pour une image remplacée sous le même nom, ajoute aussi `?v=N` à son chemin dans `config.js`.
 - Après publication, invite Quentin à recharger la page sur son téléphone. Si l'ancienne version reste affichée, c'est le cache : tirer vers le bas pour recharger, ou attendre une minute.
 
 ## 4. Organisation des fichiers
@@ -88,22 +88,22 @@ sitemap.xml, robots.txt, CNAME
 
   | Véhicule (`id`) | Le compromis | Nettoyage intérieur complet |
   |---|---|---|
-  | Citadine (`citadine`) | 70 € | 110 € |
-  | Berline (`berline`) — ex. 308, Golf, 330d | 80 € | 130 € |
-  | SUV (`break-suv`) — ex. 3008, Tiguan, Sportage | 90 € | 140 € |
-  | 7 places (`7-places`) | 100 € | 159 € |
+  | Citadine (`citadine`) | 69 € | 109 € |
+  | Berline (`berline`) — ex. 308, Golf, 330d | 79 € | 129 € |
+  | SUV (`break-suv`) — ex. 3008, Tiguan, Sportage | 89 € | 139 € |
+  | 7 places (`7-places`) | 99 € | 159 € |
   | Voiture commerciale (`commercial`) | sur devis (« autour de 110 €, selon l'état du véhicule ») | sur devis |
 
-  08/12/2026 : nouveaux prix (tableau ci-dessus ; commerciale inchangée). 03/12/2026 : prix du compromis inversés (Berline 90 €, SUV 100 €) et Berline affichée avant le SUV. Camion et Utilitaire ont été retirés le 26/11/2026. `berline` est un nouvel id (27/11/2026) ; Quentin a ajouté ses lignes dans l'onglet « Durées » et mis toutes les durées à jour le 27/11/2026 (formule-1 = 90, options = 30). **02/12/2026 : formule-2 passe à 180 min** dans `config.js` et `Code.gs` ; l'onglet « Durées » de la feuille doit aussi passer à 180 (la session n'a pas accès à la feuille : le connecteur Google relié n'est pas le compte tout.net81). Photo de la berline (`assets/vehicules/berline.jpg`, berline noire) fournie par Quentin (libre de droits selon lui), détourée avec rembg et posée sur fond blanc 640 × 280 avec une ombre douce.
+  09/12/2026 : prix en « …9 » (tableau ci-dessus ; 7 places complet resté à 159 €, commerciale inchangée). 03/12/2026 : prix du compromis inversés (Berline 90 €, SUV 100 €) et Berline affichée avant le SUV. Camion et Utilitaire ont été retirés le 26/11/2026. `berline` est un nouvel id (27/11/2026) ; Quentin a ajouté ses lignes dans l'onglet « Durées » et mis toutes les durées à jour le 27/11/2026 (formule-1 = 90, options = 30). **02/12/2026 : formule-2 passe à 180 min** dans `config.js` et `Code.gs` ; l'onglet « Durées » de la feuille doit aussi passer à 180 (la session n'a pas accès à la feuille : le connecteur Google relié n'est pas le compte tout.net81). Photo de la berline (`assets/vehicules/berline.jpg`, berline noire) fournie par Quentin (libre de droits selon lui), détourée avec rembg et posée sur fond blanc 640 × 280 avec une ombre douce.
 
 - `formules` : deux formules, affichées dans cet ordre (27/11/2026 : compromis à gauche, complet à droite, **même taille** ; le complet reste en bleu avec le badge « Recommandée »).
   - `formule-1` **Le compromis** (prix d'appel), environ **1 h 30** : aspiration de l'intérieur, nettoyage des plastiques, nettoyage des vitres, lustrage des plastiques. À ne pas présenter comme un mauvais choix.
   - `formule-2` **Nettoyage intérieur complet** (badge « Recommandée »), environ **3 h** (depuis le 02/12/2026, avant 2 h 30) : aspiration complète, coffre, dépoussiérage des plastiques, vitres et pare-brise, contours de portières, shampouinage des sièges par extraction.
 
-  Sur les cartes de la section Formules, **seul « À partir de » est affiché** (70 € et 110 €, calculés automatiquement : le moins cher des véhicules), plus de liste de prix par véhicule (01/12/2026). Le tableau Tarifs reste détaillé.
+  Sur les cartes de la section Formules, **seul « À partir de » est affiché** (69 € et 109 €, calculés automatiquement : le moins cher des véhicules), plus de liste de prix par véhicule (01/12/2026). Le tableau Tarifs reste détaillé.
 
   Dans la réservation, après « domicile / atelier », le client voit les deux formules en **deux colonnes** (« à partir de » le prix citadine), puis le type de véhicule, puis les options. Champs : `etiquette`, `nom`, `nomCourt` (colonnes de la réservation), `sousTitre`, `duree`, `accroche`, `inclus`, `badge`, `miseEnAvant`.
-- `options` : Véhicule très sale **+30 €** (ajusté sur place) et Beaucoup de poils d'animaux **+20 €**. Le prix des options **s'ajoute** à celui de la formule (exemple affiché sur le site : SUV en nettoyage intérieur complet très sale = 140 + 30 = 170 €). **Chaque option ajoute 30 min** à la durée..
+- `options` : Véhicule très sale **+30 €** (ajusté sur place) et Beaucoup de poils d'animaux **+20 €**. Le prix des options **s'ajoute** à celui de la formule (exemple affiché sur le site : SUV en nettoyage intérieur complet très sale = 139 + 30 = 169 €). **Chaque option ajoute 30 min** à la durée..
 - `packs` : remise selon le nombre de véhicules d'une même réservation. Famille −10 % de 2 à 4 véhicules, Flotte entreprise −15 % dès 5 véhicules. Avec `appliquer: true`, la remise est déduite de l'estimation.
 - `sectionLieux` : titre et intro de la section « Chez vous ou à l'atelier ». **Il n'y a plus de carte ni de « zone »** (décision de Quentin, 24/11/2026) : à domicile (déplacements Toulouse, Albi, Castres, Lavaur, Graulhet, Gaillac, Lacaune ; Quentin apporte produits, machines et séchage, le client prévoit une prise électrique et un point d'eau) ou à l'atelier de Lavaur. Sous les cartes, encadré « Une question sur votre domicile ? » avec le numéro.
 - `galerie` : photos avant/après, avec `titre`, `description` (phrase affichée sous le titre), `avant` et `apres`.
@@ -161,7 +161,7 @@ Si une modification touche aux conditions (annulation, paiement, prix…), mets 
 
 - Le site est déclaré dans **Google Search Console**, avec le sitemap `https://toutnet-nettoyage.fr/sitemap.xml`.
 - Il existe une **fiche Google Business Profile** « Tout'Net », de catégorie « Service d'esthétique automobile », en zone desservie avec l'adresse masquée.
-- Dans `index.html`, il y a la balise `<title>`, la `meta description`, les balises Open Graph et un bloc **JSON-LD** (`AutoWash`). Ce bloc contient notamment `priceRange` (70 € – 159 €), `areaServed` et les coordonnées. **Si les prix, la zone ou les coordonnées changent, mets aussi ces balises à jour.** La meta description mentionne « Dès 70 € ».
+- Dans `index.html`, il y a la balise `<title>`, la `meta description`, les balises Open Graph et un bloc **JSON-LD** (`AutoWash`). Ce bloc contient notamment `priceRange` (69 € – 159 €), `areaServed` et les coordonnées. **Si les prix, la zone ou les coordonnées changent, mets aussi ces balises à jour.** La meta description mentionne « Dès 69 € ».
 - Si une nouvelle page est créée, ajoute-la dans `sitemap.xml`. Les pages privées comme `decision.html` en sont exclues et restent bloquées dans `robots.txt`.
 
 ## 8. Idées et demandes en attente
